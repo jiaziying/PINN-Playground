@@ -1,0 +1,15 @@
+{
+  "problem": "2-D wave equation; u_tt = u_xx + u_yy",
+  "reference": "two analytic standing-wave eigenmodes on unit square",
+  "inputs": [
+    "t",
+    "x",
+    "y"
+  ],
+  "output": "u(t,x,y)",
+  "steps": 1250,
+  "architecture": "3-48-48-48-1 tanh MLP",
+  "seed": 52,
+  "trainingSet": "same 56 labeled observations, 56 IC, 72 BC, 34 initial-velocity points across runs",
+  "note": "Illustrative offline-trained models; not a published benchmark or proof of general PINN superiority."
+}

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0a101c" />
+  <title>PINN Playground — Interactive Physics-Informed Learning</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="model_data.js"></script>
+  <script defer src="wrong_model_data.js"></script>
+  <script defer src="pond_renderer.js"></script>
+  <script defer src="water_cpu.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="g1_network.js"></script>
+  <script defer src="linked_navigation.js"></script>
+</head>
+<body>
+<div class="app-shell">
+ <aside class="sidebar">
+   <div class="logo"><div class="logo-art"><span class="logo-dot"></span><span class="logo-loop">∞</span></div><div class="logo-word"><b>PINN</b><small>PLAYGROUND</small></div></div>
+   <div class="nav-group-label">YOUR JOURNEY</div>
+   <nav class="side-links" aria-label="Sections">
+     <button class="nav-link active" data-view="explore"><span class="nav-icon">✦</span><span><b>Explore</b><small>Experience the physics</small></span><span class="nav-index">01</span></button>
+     <button class="nav-link" data-view="learn"><span class="nav-icon">◇</span><span><b>Learn</b><small>Open the black box</small></span><span class="nav-index">02</span></button>
+     <button class="nav-link" data-view="experiment"><span class="nav-icon">≋</span><span><b>Experiment</b><small>Test your hypotheses</small></span><span class="nav-index">03</span></button>
+   </nav>
+   <div class="sidebar-bottom"><div class="tiny-orbit"><span></span><span></span><span></span></div><b>Neural networks, meet physics.</b><p>Learning by interacting with real computations.</p><span class="version">P03  ·  INTERACTIVE PROTOTYPE</span></div>
+ </aside>
+ <div class="workspace">
+  <header class="topbar"><div class="breadcrumbs">Interactive deep learning <span>/</span> <b>PINN Playground</b></div><div class="topbar-right"><span class="live-dot"></span> Explore · Learn · Experiment <span class="topbar-divider"></span><span class="mini-mark">ECE 425/525</span></div></header>
+  <main class="main-content">
+   <div class="hero">
+     <div class="eyebrow"><span class="eyebrow-pulse"></span> INTERACTIVE LEARNING TOOLKIT <span class="hero-line"></span> BUILD 01</div>
+     <h1>What if a neural network <span>understood physics?</span></h1>
+     <p>Explore a physical world, uncover how physics-informed neural networks learn, and test what changes when physics becomes part of the loss.</p>
+   </div>
+   <div class="mobile-tabs"><button class="active" data-view="explore">Explore</button><button data-view="learn">Learn</button><button data-view="experiment">Experiment</button></div>
+   <section id="explore" class="view active">
+     <div class="section-heading"><div><span class="section-kicker">01 / THE EXPERIENCE</span><h2>Touch the water. Follow the wave.</h2><p>Drop a ripple, adjust the wave speed, and watch the pattern travel across the water. Try two ripples together or pause the motion to see their interaction.</p></div><span class="demo-pill"><span class="tiny-check"></span> INTERACTIVE WAVE PLAYGROUND</span></div>
+     <div class="explore-grid">
+       <div class="stage-card">
+         <div class="stage-top"><div><span class="stage-status"><span></span> SIMULATION RUNNING</span><h3>Interactive reflecting pond</h3></div><span class="stage-label">INTERACTIVE WATER / WAVE MOTION</span></div>
+         <div class="water-sample-stage">
+           <canvas id="water-canvas" aria-label="Interactive simulated wave surface; click to add a ripple"></canvas>
+           <div id="sensorOverlay" class="sensor-overlay" hidden aria-label="Seven sample measurement locations on the animated water"></div>
+           <div class="canvas-hint"><span class="mouse-graphic">◎</span> TAP THE WATER TO SEND OUT A RIPPLE <span class="canvas-coord" id="rippleCounter">00 disturbances</span></div>
+         </div>
+         <div class="stage-footer"><div><span class="legend-spot cyan"></span> Water reflections + wave elevation</div><div><span class="legend-spot blue"></span> Ripples &amp; interference</div><div class="stage-fps">Speed control <span id="speedReadout">0.68</span></div></div>
+       </div>
+       <div class="controls-panel"><div class="panel-topline"><span class="small-kicker">PLAYGROUND CONTROLS</span><span class="sparkle">✳</span></div><h3>Shape the motion.</h3><p>Interact with a familiar phenomenon before looking under the hood.</p>
+         <div class="control-row"><label for="dropStrength">Disturbance strength</label><span id="strengthReadout">0.70</span></div><input type="range" id="dropStrength" min="0.2" max="1.5" step="0.05" value="0.7"/>
+         <div class="range-ends"><span>Subtle</span><span>Strong</span></div>
+         <div class="control-row second"><label for="waveSpeed">Wave speed</label><span id="waveSpeedValue">0.68</span></div><input type="range" id="waveSpeed" min="0.30" max="1.00" step="0.02" value="0.68"/>
+         <div class="range-ends"><span>Slow</span><span>Fast</span></div>
+         <div class="button-pair"><button class="primary-btn" id="dropButton"><span>✦</span> Add a ripple</button><button class="secondary-btn" id="playButton">Ⅱ Pause</button></div>
+         <button class="reset-btn" id="resetButton">↺ Reset the surface</button>
+         <div class="panel-fact"><div class="fact-icon">i</div><p><b>What to notice</b><br/>Watch what happens when ripples overlap or reach the edge. How much could we infer if we only measured the height at a few positions?</p></div>
+         <div class="observation-action"><div><b>A few clues. A moving field.</b><small>Reveal sample sensors, then click one to read a local height.</small></div><button id="sensorToggle" class="sensor-toggle" aria-pressed="false">Show 7 sensors</button><p id="sensorReadout" aria-live="polite">Most of the water remains unobserved.</p></div>
+       </div>
+     </div>
+     <div class="why-bridge"><span class="why-index">THE LEARNING QUESTION</span><h3>Can we infer the whole motion from just a few measurements?</h3><p>Neural networks can fit observed points. Physical equations provide additional constraints, including at locations without measurements. Learn how a PINN combines these two sources of information.</p><div class="why-flow"><span>Limited observations</span><b>+</b><span>A governing equation</span><b>→</b><strong>Constrained prediction</strong></div></div>
+     <div class="bottom-strip"><div class="bottom-strip-icon">→</div><div><strong>Ready to look inside the network?</strong><span>See how derivatives of a neural prediction become a physics-based training signal.</span></div><button class="inline-link" data-go="learn">Open Learn <span>↗</span></button></div>
+   </section>
+   <section id="learn" class="view">
+     <div class="section-heading">
+       <div><span class="section-kicker">02 / UNDER THE HOOD</span><h2>How does a PINN learn from physics?</h2><p>Follow one prediction through the network, the governing equations, and the training objective. Each step is general: it applies to many differential-equation problems.</p></div>
+       <span class="learn-guide-label">INTERACTIVE GUIDED EXPLANATION</span>
+     </div>
+     <div class="learn-principle"><div class="learn-principle-mark">✳</div><div><strong>Same neural network. One additional source of supervision.</strong><p>A PINN can use a familiar MLP or another architecture. What changes is <em>how the network learns</em>: measurements and mathematical constraints guide the same trainable parameters.</p></div></div>
+     <nav class="lesson-rail" aria-label="PINN explanation steps" role="tablist">
+       <button class="lesson-tab active" role="tab" aria-selected="true" data-lesson="predict"><span class="lesson-number">01</span><span><b>Predict</b><small>What does the network output?</small></span></button>
+       <button class="lesson-tab" role="tab" aria-selected="false" data-lesson="rules"><span class="lesson-number">02</span><span><b>Define the problem</b><small>PDE · IC · BC · data</small></span></button>
+       <button class="lesson-tab" role="tab" aria-selected="false" data-lesson="residual"><span class="lesson-number">03</span><span><b>Check the physics</b><small>Automatic differentiation</small></span></button>
+       <button class="lesson-tab" role="tab" aria-selected="false" data-lesson="optimize"><span class="lesson-number">04</span><span><b>Train the PINN</b><small>Losses · backpropagation</small></span></button>
+     </nav>
+     <div class="learning-stage active" data-lesson-panel="predict" role="tabpanel">
+       <div class="learning-stage-top"><span>STEP 01 · THE MODEL</span><b>One network, a continuous prediction</b></div>
+       <div class="learn-canvas-layout">
+         <div class="learn-figure">
+           <div class="learn-figure-title">An ordinary neural network is our starting point</div>
+           <div class="general-network-figure">
+             <div class="network-io"><span>INPUT</span><b>z = (x, t)</b><small>Coordinates in space and time</small></div>
+             <div class="flow-chevron">→</div>
+             <div class="network-core">
+                <div class="network-dots"><span>●</span><span>●</span><span>●</span><span>●</span></div>
+                <div class="network-dots mid"><span>●</span><span>●</span><span>●</span><span>●</span></div>
+                <div class="network-dots"><span>●</span><span>●</span><span>●</span><span>●</span></div>
+                <b>Neural network · θ</b><small>Trainable weights</small>
+             </div>
+             <div class="flow-chevron">→</div>
+             <div class="network-io result"><span>OUTPUT</span><b>u<sub>θ</sub>(z)</b><small>Predicted physical field</small></div>
+           </div>
+           <div class="fig-caption">The network represents a function. You can query its prediction at any coordinate in the domain.</div>
+         </div>
+         <div class="learn-detail">
+            <span class="detail-eyebrow">THE BIG IDEA</span><h3>Represent an unknown physical field with a neural network</h3>
+            <p>Just like a conventional neural network, a PINN maps input features to an output. For time-dependent physical systems, those features are often position and time.</p>
+            <div class="learn-concept-pair"><div><b>What is θ?</b><small>The learnable network parameters.</small></div><div><b>What is u<sub>θ</sub>?</b><small>The model's current approximation of a quantity we want to know.</small></div></div>
+            <div class="learn-next">But if observations are scarce, how do we know whether these predictions make sense? <b>Physics adds constraints.</b></div>
+            <button class="learn-next-btn" data-next-lesson="rules">Next: Define the problem <span>→</span></button>
+         </div>
+       </div>
+     </div>
+     <div class="learning-stage" data-lesson-panel="rules" role="tabpanel" hidden>
+       <div class="learning-stage-top"><span>STEP 02 · THE PHYSICAL PROBLEM</span><b>Four sources of information</b></div>
+       <div class="learn-canvas-layout">
+         <div class="learn-figure">
+           <div class="learn-figure-title">Where do the constraints come from?</div>
+           <div class="sample-selection" role="group" aria-label="Highlight constraint category">
+              <button class="sample-pick active" data-samples="domain">PDE · interior</button>
+              <button class="sample-pick" data-samples="initial">Initial</button>
+              <button class="sample-pick" data-samples="boundary">Boundary</button>
+              <button class="sample-pick" data-samples="observed">Observed</button>
+           </div>
+           <canvas id="general-samples-canvas" width="660" height="310" aria-label="Illustrative space-time domain and four constraint sampling locations"></canvas>
+           <div class="sample-explanation" id="sampleDescription"><b>PDE / interior points</b> · Check the governing equation at locations without requiring the true solution there.</div>
+         </div>
+         <div class="learn-detail">
+            <span class="detail-eyebrow">NOT EVERY TERM IS REQUIRED FOR EVERY PROBLEM</span><h3>Physical laws and conditions define a valid solution</h3>
+            <div class="law-list">
+              <div><span class="law-glyph pde">∂</span><p><b>Governing equation (PDE)</b><small>𝓕[u; z, μ] = 0 inside the domain. This is the governing PDE.</small></p></div>
+              <div><span class="law-glyph ic">t₀</span><p><b>Initial conditions (IC)</b><small>u(x, t₀) = u₀(x), for a time-dependent problem.</small></p></div>
+              <div><span class="law-glyph bc">∂Ω</span><p><b>Boundary conditions (BC)</b><small>𝓑[u] = g on the spatial boundary ∂Ω.</small></p></div>
+              <div><span class="law-glyph obs">●</span><p><b>Observed data (optional)</b><small>Known values yᵢ at selected coordinates zᵢ.</small></p></div>
+            </div>
+            <p class="learn-note">The PDE tells us how a solution should behave; IC, BC, and any observations help select the solution relevant to the problem.</p>
+            <button class="learn-next-btn" data-next-lesson="residual">Next: Check the physics <span>→</span></button>
+         </div>
+       </div>
+     </div>
+     <div class="learning-stage" data-lesson-panel="residual" role="tabpanel" hidden>
+       <div class="learning-stage-top"><span>STEP 03 · THE PINN MECHANISM</span><b>From a physical law to a measurable residual</b></div>
+       <div class="learn-canvas-layout">
+         <div class="learn-figure">
+           <div class="learn-figure-title">What happens at an unlabeled collocation point?</div>
+           <div class="autodiff-flow">
+             <div class="ad-main"><span>LOCATION</span><b>z<sub>f</sub></b><small>No label needed</small></div>
+             <span class="ad-arrow">→</span>
+             <div class="ad-main"><span>NETWORK</span><b>u<sub>θ</sub>(z<sub>f</sub>)</b><small>Model prediction</small></div>
+             <span class="ad-arrow">→</span>
+             <div class="ad-main ad-highlight"><span>AUTOMATIC DIFFERENTIATION</span><b>∂u<sub>θ</sub> / ∂z</b><small>And higher derivatives as required</small></div>
+           </div>
+           <div class="ad-down">↓</div>
+           <div class="residual-bar"><div><span>INSERT INTO THE PDE</span><strong>r<sub>θ</sub>(z) = 𝓕[u<sub>θ</sub>; z, μ]</strong></div><div><span>PHYSICS LOSS</span><strong>ℒ<sub>physics</sub> = mean |r<sub>θ</sub>(z<sub>f</sub>)|²</strong></div></div>
+           <div class="fig-caption">The residual measures how far the predicted function is from satisfying the governing equation at sampled points.</div>
+         </div>
+         <div class="learn-detail">
+            <span class="detail-eyebrow">THE “AHA!” MOMENT</span><h3>Physics can supervise the model without exact solution labels</h3>
+            <p>Automatic differentiation computes derivatives of the <em>network output with respect to its inputs</em>. We substitute those derivatives into the governing PDE.</p>
+            <div class="learn-concept-pair vertical"><div><b>Small residual</b><small>The prediction approximately satisfies the equation at that sampled point.</small></div><div><b>Important limitation</b><small>A small PDE residual alone does not guarantee the correct solution; initial and boundary conditions still matter.</small></div></div>
+            <div class="learn-next">The physics residual becomes one training signal alongside the other constraints.</div>
+            <button class="learn-next-btn" data-next-lesson="optimize">Next: Train the PINN <span>→</span></button>
+         </div>
+       </div>
+     </div>
+     <div class="learning-stage" data-lesson-panel="optimize" role="tabpanel" hidden>
+       <div class="learning-stage-top"><span>STEP 04 · OPTIMIZATION</span><b>Combine losses and update weights</b></div>
+       <div class="learn-canvas-layout">
+         <div class="learn-figure">
+            <div class="learn-figure-title">How does training change?</div>
+            <div class="training-toggle" role="group" aria-label="Training objective illustration"><button class="training-mode active" data-training="data">Conventional supervised learning</button><button class="training-mode" data-training="pinn">Physics-informed learning</button></div>
+            <div class="objective-visual">
+              <div class="objective-sources"><div class="obj-source data-source"><span>OBSERVATIONS</span><b>ℒ<sub>data</sub></b></div><div class="obj-source physics-source inactive" id="pinnLossSource"><span>PHYSICAL RULES</span><b>ℒ<sub>physics</sub> + ℒ<sub>IC</sub> + ℒ<sub>BC</sub></b></div></div>
+              <div class="obj-arrow">↓</div>
+              <div class="objective-output"><span>TRAINING OBJECTIVE</span><strong id="trainingFormula">ℒ = ℒ<sub>data</sub></strong></div>
+              <div class="obj-arrow">↓</div>
+              <div class="objective-update">Backpropagation → Optimizer → Updated network weights θ</div>
+            </div>
+            <div class="fig-caption" id="trainingExplanation">A supervised network can learn by fitting known target values.</div>
+         </div>
+         <div class="learn-detail">
+            <span class="detail-eyebrow">THE GENERAL PINN OBJECTIVE</span><h3>Train against the physical constraints</h3>
+            <div class="general-formula">ℒ<sub>PINN</sub> = λ<sub>f</sub>ℒ<sub>physics</sub> + λ<sub>IC</sub>ℒ<sub>IC</sub> + λ<sub>BC</sub>ℒ<sub>BC</sub> + λ<sub>d</sub>ℒ<sub>data</sub></div>
+            <p>Each term penalizes a different requirement. Which terms appear—and their weights—depend on the problem. Observations are optional in a physics-driven forward PINN.</p>
+            <details class="loss-formula-details"><summary>How is each loss computed? <span>⌄</span></summary><div class="loss-formula-grid"><div><b>Physics</b><code>mean |𝓕[u<sub>θ</sub>](z<sub>f</sub>)|²</code></div><div><b>Initial condition</b><code>mean |u<sub>θ</sub> − u₀|²</code></div><div><b>Boundary condition</b><code>mean |𝓑[u<sub>θ</sub>] − g|²</code></div><div><b>Optional data</b><code>mean |u<sub>θ</sub>(z<sub>d</sub>) − y|²</code></div></div></details>
+            <div class="learn-concept-pair vertical"><div><b>Automatic differentiation, again</b><small>First it provides input derivatives for the PDE residual. Then backpropagation computes gradients of the total loss with respect to network weights θ.</small></div><div><b>Not a magic guarantee</b><small>Balancing constraints, sampling collocation points, and optimization can all affect accuracy.</small></div></div>
+            <button class="learn-next-btn" data-next-lesson="predict">Restart explanation <span>↺</span></button>
+         </div>
+       </div>
+     </div>
+     <div class="learn-summary"><span class="learn-summary-icon">✦</span><div><b>What makes a PINN different?</b><p>It is the <em>training constraints</em>, not a special network layer. The same architecture can be trained with or without a physics residual term.</p></div><button class="inline-link" data-go="experiment">See the real experiment <span>↗</span></button></div>
+     <div class="learn-concept-check"><div><span class="small-kicker">QUICK CONCEPT CHECK</span><h3>Can an interior collocation point contribute a physics loss without a measured target value?</h3><p>Try to answer before entering the experiment.</p></div><div class="concept-choices"><button type="button" data-concept-answer="yes">Yes</button><button type="button" data-concept-answer="no">No</button></div><p id="conceptFeedback" class="concept-feedback" aria-live="polite">Choose an answer to reveal why.</p></div>
+   </section>
+   <section id="experiment" class="view">
+     <div class="section-heading"><div><span class="section-kicker">03 / THE EVIDENCE</span><h2>What changes when the loss includes physics?</h2><p>Compare real, offline-trained networks on one controlled benchmark, using prediction error, PDE residual, and training logs.</p></div><span class="demo-pill"><span class="tiny-check"></span> REAL TRAINED CHECKPOINTS</span></div>
+     <div class="experiment-bridge">
+       <div class="bridge-kicker">HOW THIS CONNECTS TO EXPLORE</div>
+       <div class="bridge-row"><div><span>EXPLORE</span><b>Free interactive ripples</b><small>Different disturbances show how waves move and interact.</small></div><span class="bridge-arrow">→</span><div><span>EXPERIMENT</span><b>A controlled, simplified version</b><small>A controlled case of the same two-dimensional wave equation, with fixed initial and boundary conditions.</small></div></div>
+       <p>Why simplify? Known initial conditions give us an <b>exact reference solution</b>, so we can measure whether changing the <em>training loss</em> changes the network's predictions. Explore illustrates wave propagation; Experiment solves a controlled problem from the same equation family.</p>
+       <div class="bridge-equation">SHARED EQUATION FAMILY <strong>u<sub>tt</sub> = c²(u<sub>xx</sub> + u<sub>yy</sub>)</strong><small>Training example: c = 1</small></div>
+     </div>
+     <div class="model-spec model-info-revised" id="actualTrainedModel">
+  <div class="model-overview-head">
+    <div>
+      <span class="small-kicker">ACTUAL TRAINED MODEL</span>
+      <h3>Inside the trained network</h3>
+      <p>The first three runs share the same multilayer perceptron (MLP). Switching checkpoints changes learned parameters, not its architecture.</p>
+    </div>
+    <span class="model-active-label" id="g1CurrentModel">PINN · λ = 0.3</span>
+  </div>
+  <div class="model-quick-facts" aria-label="Model architecture and optimization">
+    <span><b>3 → 48 → 48 → 48 → 1</b> <small>Network layers</small></span>
+    <span><b>Tanh</b> <small>Activation</small></span>
+    <span><b>4,945</b> <small>Parameters</small></span>
+    <span><b>Adam · 1,250 steps</b> <small>Training</small></span>
+  </div>
+  <div class="model-network-view" id="g1Explorer">
+    <div class="model-network-map">
+      <div class="model-network-heading">
+        <div><span class="small-kicker">FORWARD PASS</span><h4>From coordinates to prediction</h4></div>
+        <span class="model-network-live">● Actual neuron activations</span>
+      </div>
+      <div class="model-network-canvas-wrap" tabindex="0" aria-label="Visual representation of a five-layer trained MLP; select a neuron to inspect">
+        <canvas id="g1Graph" width="760" height="260" role="img" aria-label="Network layers and neuron activations calculated from actual exported weights"></canvas>
+      </div>
+      <div class="model-network-legend">
+        <span><i class="model-legend-positive"></i> Positive</span>
+        <span><i class="model-legend-negative"></i> Negative</span>
+        <span><i class="model-legend-selected"></i> Selected</span>
+        <small>Tap a neuron to inspect its value and strongest input weights.</small>
+      </div>
+    </div>
+    <aside class="model-neuron-inspector">
+      <div class="model-network-heading">
+        <div><span class="small-kicker">NEURON INSPECTOR</span><h4>Inspect a computation</h4></div>
+        <span class="model-current-time">t = <b id="g1TimeValue">0.76</b></span>
+      </div>
+      <div class="model-probe-sliders">
+        <label for="g1X"><span>Position x <b id="g1XValue">0.47</b></span><input id="g1X" type="range" min="0" max="1" step="0.01" value="0.47"/></label>
+        <label for="g1Y"><span>Position y <b id="g1YValue">0.54</b></span><input id="g1Y" type="range" min="0" max="1" step="0.01" value="0.54"/></label>
+      </div>
+      <div class="model-neuron-choice">
+        <label for="g1LayerSelect">Layer<select id="g1LayerSelect"><option value="0">Inputs</option><option value="1" selected>Hidden layer 1</option><option value="2">Hidden layer 2</option><option value="3">Hidden layer 3</option><option value="4">Output</option></select></label>
+        <label for="g1Unit">Neuron <span id="g1UnitCount">1 / 48</span><input id="g1Unit" type="range" min="1" max="48" step="1" value="1"/></label>
+      </div>
+      <div class="model-neuron-reading" aria-live="polite">
+        <span>ACTIVATION <small id="g1SelectedLayer">Hidden 1</small></span>
+        <strong id="g1Activation">—</strong>
+        <small id="g1NeuronFormula">aⱼ = tanh(Σᵢ wⱼᵢ aᵢ + bⱼ)</small>
+      </div>
+      <div class="model-neuron-facts"><span>Weighted input <b id="g1Preactivation">—</b></span><span>Bias <b id="g1Bias">—</b></span></div>
+      <div class="model-field-prediction">Final network output <strong>uθ = <b id="g1FieldOutput">—</b></strong></div>
+    </aside>
+  </div>
+  <div class="model-experiment-foot">
+    <p><b>Controlled benchmark:</b> 2D wave equation with c = 1, fixed initial/boundary conditions and zero initial velocity. <span>56 observations · 56 initial samples · 72 boundary samples · 34 initial-velocity samples · 112 collocation points/step.</span></p>
+    <p><b>Training loss:</b> ℒ = 4ℒ<sub>data</sub> + 2ℒ<sub>IC</sub> + 1.5ℒ<sub>BC</sub> + 0.22ℒ<sub>IV</sub> + λ<sub>f</sub>ℒ<sub>physics</sub></p>
+  </div>
+  <p class="model-link-note">Use the checkpoint selector and evaluation-time slider in <b>Controlled Comparison</b> below. The network and comparison plots respond to the same selection.</p>
+</div>
+     <div class="experiment-card">
+       <div class="experiment-head"><div><span class="small-kicker">CONTROLLED COMPARISON</span><h3>Select a checkpoint trained with a different physics weight</h3></div><span class="subtle-tag">ONLY λPHYSICS CHANGES</span></div>
+       <div class="model-switch" role="group" aria-label="Select trained model"><button class="model-option" data-model="data"><b>MLP · no PDE loss</b><span>λ<sub>physics</sub> = 0</span></button><button class="model-option active" data-model="pinn"><b>PINN · same MLP</b><span>λ<sub>physics</sub> = 0.3</span></button><button class="model-option" data-model="strong"><b>PINN · same MLP</b><span>λ<sub>physics</sub> = 2.0</span></button></div>
+       <div class="linked-result-line" id="linkedResultLine" aria-live="polite">
+   <span class="linked-connection-icon" aria-hidden="true">↗</span>
+   <div class="linked-result-copy"><b id="linkedResultModel">PINN · λ = 0.3</b><small>Shared selection: network above · prediction maps here · training history below</small></div>
+   <button type="button" class="linked-text-action" id="linkedInspectNetwork">See network ↑</button>
+   <button type="button" class="linked-text-action" id="linkedJumpHistoryFromResults">See loss curves ↓</button>
+   <button type="button" class="linked-text-action linked-return" id="linkedReturnLimits" hidden>Back to physics test ↓</button>
+ </div>
+       <div class="time-row"><label for="expTime">Evaluation time <strong id="expTimeValue">t = 0.76</strong></label><input type="range" id="expTime" min="0" max="1" value="0.76" step="0.01" /></div>
+       <div class="viz-three"><div class="heat-panel"><div class="heat-head"><span>01</span><b>Analytical reference</b></div><canvas id="ref-map" width="300" height="265"></canvas><small>Ground truth for the benchmark</small></div><div class="heat-panel"><div class="heat-head"><span>02</span><b>Network prediction</b></div><canvas id="pred-map" width="300" height="265"></canvas><small>Actual exported neural network weights</small></div><div class="heat-panel"><div class="heat-head"><span>03</span><b>Absolute prediction error</b></div><canvas id="err-map" width="300" height="265"></canvas><small>|u<sub>θ</sub> − u<sub>reference</sub>|</small></div></div>
+       <div class="metric-row"><div><span>RELATIVE L2 ERROR AT THIS TIME</span><strong id="metricL2">—</strong></div><div><span>RMS PHYSICS RESIDUAL · PROBE GRID</span><strong id="metricResidual">—</strong></div><div><span>TRAINING PHYSICS WEIGHT</span><strong id="metricLambda">—</strong></div></div>
+     </div>
+     <div class="history-card"><div class="card-heading"><div><span class="small-kicker">OFFLINE TRAINING RECORD</span><h3>Inspect what the model learned during training</h3></div><span class="subtle-tag">LOGGED FROM PYTORCH</span></div><p class="inspector-intro">The model is trained offline; scrub a recorded step to inspect its actual loss values. This moves through <em>saved measurements</em>, not reconstructed intermediate model weights.</p>
+       <div class="linked-history-context" id="linkedHistoryContext" aria-live="polite">
+  <span><span class="linked-history-dot" aria-hidden="true"></span> Training curves for <b id="linkedHistoryModel">PINN · λ = 0.3</b><small>Saved optimization losses · independent of the evaluation-time slider.</small></span>
+  <span class="linked-history-actions"><button type="button" class="linked-text-action" id="linkedHistoryViewResults">Prediction maps ↑</button><button type="button" class="linked-text-action linked-return" id="linkedHistoryReturnLimits" hidden>Back to physics test ↓</button></span>
+</div><canvas id="history-canvas" width="1100" height="190" aria-label="Training loss curves. Click to inspect a logged step."></canvas><div class="history-legend"><span><i class="legend-spot cyan"></i> Total weighted loss</span><span><i class="legend-spot purple"></i> Observation MSE</span></div>
+       <div class="training-inspector"><label for="historyStep">Recorded optimization step <strong id="historyStepValue">—</strong></label><input id="historyStep" type="range" min="0" max="50" value="50" step="1"/><div class="inspector-values"><div><small>Weighted total loss</small><b id="inspectorTotal">—</b></div><div><small>Observation MSE</small><b id="inspectorData">—</b></div><div><small>Training PDE loss (unweighted)</small><b id="inspectorPhysics">—</b></div></div></div>
+       <p class="history-note">These curves come from PyTorch training logs. For the first three runs, only λphysics changes; λphysics = 0 removes the PDE residual term while other condition losses remain. The experiment is an illustrative single-seed prototype, not a published benchmark.</p></div>
+     <div class="limits-lab" id="limitsLab"><div class="limits-title"><span class="small-kicker">CHECK THE LIMITS · A CONTROLLED TEST</span><h3>What if the physics we teach the network is wrong?</h3><p>Two actual PINNs were trained with identical MLP architecture, initial weights, observations, sampling schedule, optimization budget, and physics-loss weight (λ = 0.3). One was given the <b>correct wave speed c = 1.0</b>; the other was trained with the deliberately <b>incorrect speed c = 0.55</b>. Both are evaluated against the same true reference.</p></div>
+       <div class="limits-choices"><button type="button" class="limit-option active" data-limit="correct"><span>Correct physical assumption</span><b>Training PDE: c = 1.0</b></button><button type="button" class="limit-option" data-limit="wrong"><span>Deliberately incorrect assumption</span><b>Training PDE: c = 0.55</b></button></div>
+       <div class="linked-assumption-feedback" id="linkedAssumptionFeedback" role="status" aria-live="polite">
+   <span class="linked-connection-icon" aria-hidden="true">↗</span>
+   <div><b id="linkedAssumptionTitle">Correct-physics PINN selected</b><small id="linkedAssumptionDetail">This choice also controls the model inspector, prediction maps, and training history above.</small></div>
+   <button type="button" class="linked-jump" id="linkedJumpResults">View updated results ↑</button>
+   <button type="button" class="linked-jump linked-history-shortcut" id="linkedJumpHistory">View loss curves ↑</button>
+ </div>
+       <div class="limit-compare-grid"><div><span>PINN TRAINED WITH CORRECT RULE</span><canvas id="limits-correct" width="330" height="186" aria-label="Actual prediction from correct-physics PINN"></canvas><p>Evaluation relative L2: <b id="limitCorrectL2">—</b><br/>True-equation residual RMS: <b id="limitCorrectRes">—</b><br/>Training-equation residual RMS: <b id="limitCorrectAssumed">—</b></p></div><div><span>PINN TRAINED WITH WRONG RULE</span><canvas id="limits-wrong" width="330" height="186" aria-label="Actual prediction from wrong-physics PINN"></canvas><p>Evaluation relative L2: <b id="limitWrongL2">—</b><br/>True-equation residual RMS: <b id="limitWrongRes">—</b><br/>Training-equation residual RMS: <b id="limitWrongAssumed">—</b></p></div></div>
+       <p class="limits-foot">Same time as the prediction maps above. The incorrect model can satisfy its <em>assumed</em> equation while violating the true equation. Selecting a run also changes the detailed prediction and training-history views above. The lower loss under a wrong equation would not establish physical correctness.</p></div>
+     <div class="linked-update-toast" id="linkedUpdateToast" hidden role="status" aria-live="polite">
+   <span class="linked-toast-icon" aria-hidden="true">✓</span>
+   <div><b id="linkedToastTitle">Model changed</b><small>Prediction maps, network, and training history updated.</small></div>
+   <button type="button" class="linked-jump" id="linkedToastJump">View results ↑</button>
+   <button type="button" class="linked-jump linked-toast-history" id="linkedToastJumpHistory">Loss curves ↑</button>
+   <button type="button" class="linked-toast-close" id="linkedToastClose" aria-label="Dismiss update notice">×</button>
+ </div>
+     <div class="bottom-strip"><div class="bottom-strip-icon">✳</div><div><strong>A scientific comparison, not a guaranteed win.</strong><span>A lower residual does not automatically mean a lower prediction error. Inspect both metrics and their spatial patterns.</span></div></div>
+   </section>
+  </main>
+  <footer><span>PINN PLAYGROUND <i>·</i> Physics-informed learning, made interactive</span><span>P03 interactive learning prototype</span></footer>
+ </div>
+</div>
+</body>
+</html>
