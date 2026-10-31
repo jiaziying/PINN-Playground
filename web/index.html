@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#0a101c" />
   <title>PINN Playground — Interactive Physics-Informed Learning</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="education.css" />
+  <link rel="stylesheet" href="explore-to-experiment.css" />
+  <link rel="stylesheet" href="wave-explainer.css" />
   <script defer src="model_data.js"></script>
   <script defer src="wrong_model_data.js"></script>
   <script defer src="pond_renderer.js"></script>
@@ -13,6 +16,9 @@
   <script defer src="app.js"></script>
   <script defer src="g1_network.js"></script>
   <script defer src="linked_navigation.js"></script>
+  <script defer src="explore-to-experiment.js"></script>
+  <script defer src="wave-explainer.js"></script>
+  <script defer src="plot-annotations.js"></script>
 </head>
 <body>
 <div class="app-shell">
@@ -36,6 +42,7 @@
    </div>
    <div class="mobile-tabs"><button class="active" data-view="explore">Explore</button><button data-view="learn">Learn</button><button data-view="experiment">Experiment</button></div>
    <section id="explore" class="view active">
+     <div id="explore-learning-bridge"></div>
      <div class="section-heading"><div><span class="section-kicker">01 / THE EXPERIENCE</span><h2>Touch the water. Follow the wave.</h2><p>Drop a ripple, adjust the wave speed, and watch the pattern travel across the water. Try two ripples together or pause the motion to see their interaction.</p></div><span class="demo-pill"><span class="tiny-check"></span> INTERACTIVE WAVE PLAYGROUND</span></div>
      <div class="explore-grid">
        <div class="stage-card">
@@ -58,7 +65,6 @@
          <div class="observation-action"><div><b>A few clues. A moving field.</b><small>Reveal sample sensors, then click one to read a local height.</small></div><button id="sensorToggle" class="sensor-toggle" aria-pressed="false">Show 7 sensors</button><p id="sensorReadout" aria-live="polite">Most of the water remains unobserved.</p></div>
        </div>
      </div>
-     <div class="why-bridge"><span class="why-index">THE LEARNING QUESTION</span><h3>Can we infer the whole motion from just a few measurements?</h3><p>Neural networks can fit observed points. Physical equations provide additional constraints, including at locations without measurements. Learn how a PINN combines these two sources of information.</p><div class="why-flow"><span>Limited observations</span><b>+</b><span>A governing equation</span><b>→</b><strong>Constrained prediction</strong></div></div>
      <div class="bottom-strip"><div class="bottom-strip-icon">→</div><div><strong>Ready to look inside the network?</strong><span>See how derivatives of a neural prediction become a physics-based training signal.</span></div><button class="inline-link" data-go="learn">Open Learn <span>↗</span></button></div>
    </section>
    <section id="learn" class="view">
@@ -152,6 +158,7 @@
             <button class="learn-next-btn" data-next-lesson="optimize">Next: Train the PINN <span>→</span></button>
          </div>
        </div>
+       <div id="wave-explainer"></div>
      </div>
      <div class="learning-stage" data-lesson-panel="optimize" role="tabpanel" hidden>
        <div class="learning-stage-top"><span>STEP 04 · OPTIMIZATION</span><b>Combine losses and update weights</b></div>
@@ -186,7 +193,7 @@
      <div class="experiment-bridge">
        <div class="bridge-kicker">HOW THIS CONNECTS TO EXPLORE</div>
        <div class="bridge-row"><div><span>EXPLORE</span><b>Free interactive ripples</b><small>Different disturbances show how waves move and interact.</small></div><span class="bridge-arrow">→</span><div><span>EXPERIMENT</span><b>A controlled, simplified version</b><small>A controlled case of the same two-dimensional wave equation, with fixed initial and boundary conditions.</small></div></div>
-       <p>Why simplify? Known initial conditions give us an <b>exact reference solution</b>, so we can measure whether changing the <em>training loss</em> changes the network's predictions. Explore illustrates wave propagation; Experiment solves a controlled problem from the same equation family.</p>
+       <p>Why simplify? This particular two-mode standing-wave problem has an <b>exact reference solution</b>, so we can measure whether changing the <em>training loss</em> changes the network's predictions. Known initial conditions do not generally yield a closed-form solution. Explore illustrates wave propagation; Experiment uses a separate, undamped controlled problem from the same equation family.</p>
        <div class="bridge-equation">SHARED EQUATION FAMILY <strong>u<sub>tt</sub> = c²(u<sub>xx</sub> + u<sub>yy</sub>)</strong><small>Training example: c = 1</small></div>
      </div>
      <div class="model-spec model-info-revised" id="actualTrainedModel">
@@ -278,7 +285,7 @@
    <button type="button" class="linked-jump linked-history-shortcut" id="linkedJumpHistory">View loss curves ↑</button>
  </div>
        <div class="limit-compare-grid"><div><span>PINN TRAINED WITH CORRECT RULE</span><canvas id="limits-correct" width="330" height="186" aria-label="Actual prediction from correct-physics PINN"></canvas><p>Evaluation relative L2: <b id="limitCorrectL2">—</b><br/>True-equation residual RMS: <b id="limitCorrectRes">—</b><br/>Training-equation residual RMS: <b id="limitCorrectAssumed">—</b></p></div><div><span>PINN TRAINED WITH WRONG RULE</span><canvas id="limits-wrong" width="330" height="186" aria-label="Actual prediction from wrong-physics PINN"></canvas><p>Evaluation relative L2: <b id="limitWrongL2">—</b><br/>True-equation residual RMS: <b id="limitWrongRes">—</b><br/>Training-equation residual RMS: <b id="limitWrongAssumed">—</b></p></div></div>
-       <p class="limits-foot">Same time as the prediction maps above. The incorrect model can satisfy its <em>assumed</em> equation while violating the true equation. Selecting a run also changes the detailed prediction and training-history views above. The lower loss under a wrong equation would not establish physical correctness.</p></div>
+       <p class="limits-foot">The maps use the same evaluation time as above. The numbers beneath them are saved diagnostics over 1,200 space-time samples (relative L2) and 180 probes (residual RMS); they do not change with the time slider. The incorrect model can approximately satisfy its <em>assumed</em> equation while violating the true equation. Selecting a run also changes the detailed prediction and training-history views above. The lower loss under a wrong equation would not establish physical correctness.</p></div>
      <div class="linked-update-toast" id="linkedUpdateToast" hidden role="status" aria-live="polite">
    <span class="linked-toast-icon" aria-hidden="true">✓</span>
    <div><b id="linkedToastTitle">Model changed</b><small>Prediction maps, network, and training history updated.</small></div>

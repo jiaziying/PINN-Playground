@@ -233,8 +233,8 @@ function requestExperimentUpdate(){if(experimentScheduled)return;experimentSched
 const RGB={navy:[18,37,75],violet:[107,87,157],dark:[20,52,79],cyan:[77,200,204],bright:[229,236,180],error:[243,134,109]};
 function lerp(a,b,t){return a+(b-a)*t}
 function interpColor(a,b,t){return a.map((v,i)=>Math.round(lerp(v,b[i],t)))}
-function colorWave(value){const a=clamp(Math.pow(Math.abs(value)/.6,.75),0,1);if(value<0)return interpColor([23,53,83],[177,111,213],a);if(a<.55)return interpColor([23,53,83],[56,196,190],a/.55);return interpColor([56,196,190],[238,242,165],(a-.55)/.45)}
-function colorError(value){let s=clamp(value/.55,0,1);if(s<.5)return interpColor([15,38,62],[80,152,184],s*2);return interpColor([80,152,184],RGB.error,(s-.5)*2)}
+function colorWave(value){const a=clamp(Math.abs(value),0,1);return value<0?interpColor([23,53,83],[177,111,213],a):interpColor([23,53,83],[238,242,165],a)}
+function colorError(value){const s=clamp(value,0,1);if(s<.5)return interpColor([15,38,62],[80,152,184],s*2);return interpColor([80,152,184],RGB.error,(s-.5)*2)}
 function paintHeatmap(canvas,values,size,isError=false){const c=canvas.getContext('2d');let img=c.createImageData(size,size);for(let i=0;i<size;i++)for(let j=0;j<size;j++){
  const color=isError?colorError(values[(size-1-j)*size+i]):colorWave(values[(size-1-j)*size+i]);const idx=4*(j*size+i);img.data[idx]=color[0];img.data[idx+1]=color[1];img.data[idx+2]=color[2];img.data[idx+3]=255;
 }const temp=document.createElement('canvas');temp.width=size;temp.height=size;temp.getContext('2d').putImageData(img,0,0);c.imageSmoothingEnabled=true;c.clearRect(0,0,canvas.width,canvas.height);c.drawImage(temp,0,0,canvas.width,canvas.height);
@@ -283,7 +283,16 @@ function updateExperiment(){if(!MODELS)return;const model=MODELS[activeModel];co
  for(let j=1;j<12;j+=2)for(let i=1;i<12;i+=2){const q=differentiate(model,t,i/12,j/12);rr+=q.residual**2;count++}
  $('#metricResidual').textContent=Math.sqrt(rr/count).toFixed(3);
  renderTrainingInspector();drawHistory(model,historySelection);renderLimitComparison(t);
+ window.dispatchEvent(new CustomEvent('pinn:experiment-updated',{detail:{model:activeModel,time:t,fields:{reference:ref,prediction:pred,error:err}}}));
 }
+
+// Read-only access for the teaching panels; the original model functions stay unchanged.
+window.PINN_TEACHING=Object.freeze({
+ analyticWave,evaluate,differentiate,
+ getModel:(id=activeModel)=>MODELS[id],
+ getModelId:()=>activeModel,
+ getTime:()=>Number($('#expTime').value)
+});
 
 // Start the web application.
 resetWater();showLesson('predict');changeTraining('data');updateExperiment();requestAnimationFrame(frame);
