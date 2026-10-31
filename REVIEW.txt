@@ -1,0 +1,54 @@
+ECE 525 PINN Playground education enhancements — October 30, 2026
+
+STATUS: education enhancements approved for repository integration.
+
+SOURCE
+https://github.com/jiaziying/PINN-Playground
+Based on upstream commit:
+6ea0be8e7e2357e9f9705d50c7e7fda8dd1d1a86 (Initial commit).
+The education improvements follow the ECE525 project handoff and use the
+upstream web/ source layout. No Gray–Scott artifacts were edited.
+
+EDUCATION ENHANCEMENTS
+1. Explore opens with an interactive observations + physics → training →
+   learned-field diagram, with actions into Explore, Learn and Experiment.
+2. Larger Learn prose/equations and responsive layouts.
+3. Learn Step 03 includes actual saved-network predictions and second input
+   derivatives, true c=1 residual, squared residual, and a nine-probe mean.
+   Click/keyboard/slider point selection is preserved across stages. The point,
+   saved model and time can be opened in the actual Experiment inspector.
+4. An exact zero-field counterexample has zero physics loss but nonzero
+   initial-displacement mismatch (0.282311111111 at nine teaching probes).
+5. Five Experiment maps include spatial axes, fixed shared [-1,1] field colors,
+   separate [0,1] error colors, actual sampled ranges and saturation notes.
+6. Clarified the chosen analytic reference and the saved, space-time diagnostic
+   metrics in the wrong-physics comparison.
+
+PRESERVED
+All four PyTorch checkpoints, JavaScript weights/histories, training sources,
+network inspector, wrong-physics controls and training-curve navigation.
+analyticWave, evaluate, differentiate, raw metrics and heatmap arithmetic are
+unchanged. No training, checkpoint regeneration or external inference occurred.
+The exact zero field is a mathematical example, not a new trained model.
+
+RUN / CHECK
+From the repository root:
+  python3 -m http.server 8000 --directory web
+Then open http://localhost:8000/ .
+  node checks.mjs
+The portable checker uses embedded original-source SHA-256 fingerprints;
+it requires no npm packages or Git history.
+To create or refresh a self-contained offline HTML preview:
+  python3 tools/make-review.py preview.html
+Open preview.html in Safari or another browser. Source remains editable in web/.
+
+VERIFICATION
+Eight scientific/preservation/asset check groups pass, including byte hashes of
+all saved weights/checkpoints/training sources, four model architectures,
+48 second-derivative comparisons with finite differences, exact reference
+conditions, zero-field mismatch, fixed display ranges and local script syntax.
+Safari desktop interaction checks: bridge keyboard/navigation, numerical stage
+selection, point movement, nine-probe mean, zero-field toggle, linked inspector
+point/time/model transfer, and changing evaluation time with fixed colorbars.
+Responsive layouts were inspected in a 390px-wide Safari iframe. This is a
+layout check, not a physical iPhone/device test. No PyTorch replay was performed.
