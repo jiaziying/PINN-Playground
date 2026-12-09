@@ -1,39 +1,82 @@
 # PINN Playground
 
-Explore simulates a lightly damped pond. Learn introduces physics-informed training. The first Experiment track simplifies the water surface to an undamped, two-dimensional standing wave with a known reference solution, so the wave height, its curvatures and the agreement between the two sides of the PDE can be checked separately.
+**Team P03** · Ziying Jia, Xingzhou Yu, and Anh Minh Nguyen
 
-## Open the site
+ECE 425/525 Deep Learning
 
-[Open PINN Playground](https://jiaziying.github.io/pinn-playground/). The public site serves the contents of `web/` from the `pinn-playground/` directory of `jiaziying/jiaziying.github.io`.
+| Resource | Link |
+| --- | --- |
+| Live interactive website | [Open PINN Playground](https://jiaziying.github.io/pinn-playground/) |
+| Demo video | |
 
-Serve the editable site from the root of this project.
+## Overview
+
+How much can a neural network learn about a moving wave from just a few height readings? In **Explore**, drop a ripple into a simulated pond and turn on the sensors to see what each one measures. **Learn** shows how a physics-informed neural network (PINN) uses the wave equation to check its predictions between measurements. **Experiment** tests that idea on a simplified two-dimensional wave whose exact height is known.
+
+<img src="assets/v5-explore.png" alt="Explore screen with seven sensors on the pond, one selected height reading, and controls for wave speed and ripple strength." width="730">
+
+*Explore with the sensors visible. Click a numbered sensor to read the wave height at that location.*
+
+| Experiment | What you can try |
+| --- | --- |
+| [Learn with physics](https://jiaziying.github.io/pinn-playground/#experiment/physics) | Compare predictions with and without physics loss, vary its weight, and see what happens when the assumed wave speed is wrong. |
+| [Represent a wave](https://jiaziying.github.io/pinn-playground/#experiment/representation) | Inspect five network architectures and compare how well they reproduce 1-cycle and 3-cycle ripples. |
+| [Discover the wave speed](https://jiaziying.github.io/pinn-playground/#experiment/inverse) | Replay training to see how a PINN estimates an unknown wave speed from measured heights. |
+| [Predict a new wave](https://jiaziying.github.io/pinn-playground/#experiment/operator) | Change the starting shape and compare DeepONet and learned convolution with the exact wave. |
+
+## Run the website locally
+
+The website uses HTML, CSS, JavaScript and saved model weights. Git, Python 3 and a web browser are sufficient. Python serves the files using its standard library.
+
+1. Install [Git](https://git-scm.com/downloads) and [Python 3](https://www.python.org/downloads/) if needed. From a terminal, check that both are available.
+
+   ```sh
+   git --version
+   python3 --version
+   ```
+
+2. Clone the source repository using a GitHub account with access, then enter the project directory.
+
+   ```sh
+   git clone https://github.com/jiaziying/PINN-Playground.git
+   cd PINN-Playground
+   ```
+
+3. Start the local server from that directory.
+
+   ```sh
+   python3 -m http.server 8000 --bind 127.0.0.1 --directory web
+   ```
+
+4. Open [the local website](http://127.0.0.1:8000/) and click **Add a ripple** in Explore. Keep the terminal open while using the site. Press **Ctrl+C** to stop the server.
+
+<details>
+<summary>Optional · Check the models, build an offline copy or reproduce training</summary>
+
+From the repository root, run the numerical and asset checks with Node.js. These scripts use Node's built-in modules.
 
 ```sh
-python3 -m http.server 8000 --directory web
+node checks.mjs
+node tools/check_architectures.mjs
+node tools/check_wave_models.mjs
 ```
 
-Open http://localhost:8000/#experiment/physics to enter the lab, or http://localhost:8000/ to start at Explore. To create an offline HTML file with all model data, run the command below. The HTML opens directly in a browser and requires no server, network connection or Python installation to view.
+To build a self-contained copy that opens directly in a browser, run the command below and open `preview.html`.
 
 ```sh
 python3 tools/make-review.py --experiment preview.html
 ```
 
-## Experiments
+For model training, use Python 3.12 and the versions below. This combination reproduced all nine archived architecture checkpoints on macOS. Run these commands from the repository root on macOS or Linux.
 
-| Route after `#experiment/` | Task | Saved results |
-|---|---|---|
-| `physics` | Follow three controlled comparisons on the same water surface. Add the wave-equation loss, vary its weight, then change the assumed wave speed. Each step has full-domain scores, synchronized maps and measurement-fit histories from the original runs. | `checkpoints/`, `web/model_data.js`, `web/wrong_model_data.js` |
-| `representation` | Compare tanh, Fourier features, SIREN, a gated Modified MLP and an additive Gaussian RBF using identical observations and collocation points. Switch the secondary spatial mode from (2,1) to (6,1). | `architecture_runs/`, `representation_runs/` |
-| `inverse` | Estimate the wave speed from height measurements. Replay how the estimate changes from its starting guess and compare it with the true speed. | `inverse_runs/` |
-| `operator` | Blend two held-out starting shapes and compare DeepONet and learned convolution with the exact wave at two times. The error summary covers 32 held-out shapes. | `operator_runs/` |
+```sh
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-training.txt "torch==2.4.1" "numpy==1.26.4"
+python tools/verify_architecture_checkpoints.py
+```
 
-The representation tab shows seed 52 on the maps. The test summary uses seeds 52, 53 and 54. Relative field error uses 1,200 held-out space-time points. Residual and curvature errors use 180 separate points. Training observations stop at t = 0.67 in the representation study. PDE collocation still covers the full time interval. The smooth-case training recipe stays fixed on the more oscillatory case.
-
-The inverse experiment uses 56 spatially matched interior measurements in each window. Training learns a positive speed jointly with the field in the inverse condition. In the operator experiment all three methods receive the entire 25 × 25 initial displacement grid. Evaluation uses 32 unseen mixtures drawn from the same four-mode family used for training. Its scores describe generalization to new initial conditions and have a different meaning from single-solution reconstruction error.
-
-## Reproduce the training
-
-The site ships with the weights and results. For retraining, install the Python packages in `requirements-training.txt` in a virtual environment. All stages run on CPU. The commands operate on the corresponding run directory and web-data export in the working copy.
+To retrain the experiments on CPU, run the scripts in this order. They write checkpoints, results and browser model files into the working copy. The representation experiment reuses the smooth-wave checkpoints from the first script.
 
 ```sh
 python tools/train_architectures.py
@@ -42,14 +85,12 @@ python tools/train_inverse_lab.py
 python tools/train_operator_lab.py
 ```
 
-The first command reproduces the original nine matched smooth-case checkpoints, which are reused by the second command. Run `python tools/train_representation_lab.py --evaluate-only` to regenerate the metrics and browser payload from existing checkpoints. Run `python tools/verify_architecture_checkpoints.py` for independent checkpoint evaluation. The archived mid-project training programs are `train_models.py` and `train_wrong_rule.py`.
+The saved results are in `architecture_runs/`, `representation_runs/`, `inverse_runs/` and `operator_runs/`. The original physics-loss experiments are in `train_models.py`, `train_wrong_rule.py` and `checkpoints/`. [Architecture experiment notes](docs/architecture-experiment.md)
 
-## Check the site
+</details>
 
-```sh
-node checks.mjs
-node tools/check_architectures.mjs
-node tools/check_wave_models.mjs
-```
+## Acknowledgments
 
-The checks cover original model fingerprints, local HTML assets and JavaScript predictions versus PyTorch. The final command checks both wave cases, all inverse replay grids, and entire held-out trajectories for the three operator methods.
+The team generated the wave data from analytical solutions of the two-dimensional wave equation and trained the model weights used on the site. We used [PyTorch](https://pytorch.org/) for training and automatic differentiation and [NumPy](https://numpy.org/) for numerical calculations.
+
+The physics loss follows the PINN formulation of [Raissi, Perdikaris and Karniadakis](https://maziarraissi.github.io/PINNs/). The architecture comparisons draw on [Fourier features](https://bmild.github.io/fourfeat/), [SIREN](https://www.vincentsitzmann.com/siren/), the [modified MLP](https://doi.org/10.1137/20M1318043) and [Gaussian radial basis networks](https://doi.org/10.1162/neco.1989.1.2.281). The new-wave experiment uses the [DeepONet branch-and-trunk architecture](https://arxiv.org/abs/1910.03193).
