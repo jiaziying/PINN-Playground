@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "cases": {
+    "smooth": 2,
+    "higher": 6
+  },
+  "seedList": [
+    52,
+    53,
+    54
+  ],
+  "representativeSeed": 52,
+  "steps": 1250,
+  "c": 1,
+  "lossWeights": {
+    "observation": 4,
+    "initial": 2,
+    "boundary": 1.5,
+    "velocity": 0.22,
+    "physics": 0.3
+  },
+  "widthFloor": 0.025,
+  "rbfGrid": 10,
+  "rbfBasis": "exp(-||z-mu||\u00b2/(2 sigma\u00b2)), sigma=softplus(raw)+0.025; free learnable centers initialized at midpoints of a 10x10x10 grid; weighted sum and bias.",
+  "gated": "U,V,H0=tanh(Az+b) from separate layers, 46 units. Twice G=tanh(WH+b); H=(1-G)*U+G*V. Scalar linear output.",
+  "seedData": "Exact same coordinates, noise, IC/BC, and 112 collocation points/update from architecture_runs/shared_inputs.pt and train_architectures.build_protocol_data().",
+  "existing": "9 saved smooth tanh/Fourier/SIREN checkpoints reused; 21 additional formal checkpoints.",
+  "metrics": "1200 fixed held-out space-time positions, early t<0.67 and late t>=0.67; 180 independent derivative probes. Curvature* = RMSE against analytic second derivatives; curvatureRelative* = derivative RMSE divided by RMS of analytic derivative.",
+  "timeline": "41 evenly spaced times; 25x25 field grid and 6x6 derivative probes at odd indices /12. Curvature relative normalized separately in each frame; raw metrics assess absolute mismatch.",
+  "modes": "Discrete trapezoid spatial projection over a 25x25 grid and 41 times. Mode 2 means higher spatial mode k=2 or k=6 according to the case.",
+  "selection": "Original three recipes fixed at smooth pilot values; gated LR and RBF initial width selected by smallest validation relative L2 for smooth only, seed 71, 400 steps, 1000 independent points. Fixed settings then used on both smooth and higher.",
+  "configs": {
+    "tanh": {
+      "learningRate": 0.003
+    },
+    "fourier": {
+      "scale": 0.35,
+      "learningRate": 0.003
+    },
+    "siren": {
+      "omegaFirst": 5.0,
+      "omegaHidden": 1.0,
+      "learningRate": 0.003
+    },
+    "gated": {
+      "width": 46,
+      "learningRate": 0.003
+    },
+    "rbf": {
+      "initialSigma": 0.25,
+      "learningRate": 0.003
+    }
+  },
+  "newCandidates": {
+    "gated": [
+      {
+        "width": 46,
+        "learningRate": 0.001
+      },
+      {
+        "width": 46,
+        "learningRate": 0.003
+      }
+    ],
+    "rbf": [
+      {
+        "initialSigma": 0.15,
+        "learningRate": 0.003
+      },
+      {
+        "initialSigma": 0.25,
+        "learningRate": 0.003
+      }
+    ]
+  },
+  "torch": "2.4.1",
+  "python": "3.8.20",
+  "gaussianDerivativeAndParameterGradientCheckMaxAbs": 2.2648549702353193e-14
+}

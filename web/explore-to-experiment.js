@@ -19,7 +19,7 @@
     {
       view: 'experiment',
       title: 'Ask for a height anywhere in the domain.',
-      text: 'Give the trained network time t and position (x, y); it returns a predicted height uθ(t, x, y). In Experiment, compare saved models against an exact reference for one controlled standing-wave example.',
+      text: 'Give a trained coordinate network time t and position (x, y) to predict the wave height. In Experiment, compare predictions to a known solution and test what changes when the initial shape changes.',
       action: 'Compare the saved predictions →'
     }
   ];
@@ -35,7 +35,7 @@
       <button type="button" class="wlb-step" id="wlb-tab-2" role="tab" aria-selected="false" aria-controls="wlb-panel" tabindex="-1" data-bridge-stage="2"><span class="wlb-stage">03 · Experiment</span><b>A learned wave field</b><span class="wlb-field">(t, x, y) → u<sub>θ</sub>(t, x, y)</span><span class="wlb-step-description">Query the predicted height</span></button>
     </div>
     <div class="wlb-detail" id="wlb-panel" role="tabpanel" aria-labelledby="wlb-tab-0"><div aria-live="polite"><strong id="wlb-detail-title"></strong><p id="wlb-detail-text"></p></div><button type="button" class="wlb-action" id="wlb-action"></button></div>
-    <p class="wlb-separation">The pond is a live, lightly damped simulation. Its sensors do not train the saved models. Experiment uses a separate, undamped wave problem with fixed conditions and c = 1; both illustrate the same equation family.</p>`;
+    <p class="wlb-separation">Explore shows ripples on a lightly damped pond. Experiment simplifies this to the undamped two-dimensional wave equation on a square with fixed edges, where the exact wave height is known.</p>`;
   const tabs = Array.from(mount.querySelectorAll('[data-bridge-stage]'));
   const panel = mount.querySelector('#wlb-panel');
   const action = mount.querySelector('#wlb-action');

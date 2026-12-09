@@ -1,0 +1,5 @@
+architecture,seed,case,steps,width,learningRate,validationRelativeL2,trainSeconds,selected,initialSigma
+gated,71,smooth,400,46,0.001,0.22698689997196198,1.574722917,False,
+gated,71,smooth,400,46,0.003,0.16760393977165222,1.5487182919999998,True,
+rbf,71,smooth,400,,0.003,0.32019883394241333,0.8751014169999998,False,0.15
+rbf,71,smooth,400,,0.003,0.289873868227005,0.8422113329999998,True,0.25

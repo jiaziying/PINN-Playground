@@ -1,0 +1,30 @@
+{
+  "runtime": "v24.22.3",
+  "engine": "V8 13.6.233.17-node.63",
+  "machine": "Apple M3 Pro",
+  "workload": "1 uncached 43 x 43 time slice and 36 residual probes, 1 model per call",
+  "units": "milliseconds",
+  "warmups": 5,
+  "samplesPerModel": 30,
+  "exclusions": "DOM, canvas painting, animation scheduling, screen refresh, network and warmup",
+  "modelsMs": {
+    "tanh": {
+      "median": 10.81,
+      "p95": 10.91,
+      "min": 10.71,
+      "max": 11
+    },
+    "fourier": {
+      "median": 11.39,
+      "p95": 11.53,
+      "min": 10.79,
+      "max": 11.58
+    },
+    "siren": {
+      "median": 9.27,
+      "p95": 9.35,
+      "min": 9.13,
+      "max": 9.37
+    }
+  }
+}

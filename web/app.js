@@ -62,7 +62,7 @@ function openView(name){
  $$('.view').forEach(n=>n.classList.toggle('active',n.id===name));
  $$('[data-view]').forEach(n=>n.classList.toggle('active',n.dataset.view===name));
  if(name==='learn')renderSamplePoints();
- if(name==='experiment')requestExperimentUpdate();
+ if(name==='experiment' && document.getElementById('wave-legacy-details')?.open)requestExperimentUpdate();
  // Each tab is a separate page-like view: always start at its top.
  const root=document.scrollingElement || document.documentElement;
  const previousBehavior=root.style.scrollBehavior;
@@ -72,6 +72,7 @@ function openView(name){
    window.scrollTo(0,0);
    root.style.scrollBehavior=previousBehavior;
  });
+ window.dispatchEvent(new CustomEvent('pinn:view',{detail:{name}}));
 }
 $$('[data-view]').forEach(n=>n.addEventListener('click',()=>openView(n.dataset.view)));
 $$('[data-go]').forEach(n=>n.addEventListener('click',()=>openView(n.dataset.go)));

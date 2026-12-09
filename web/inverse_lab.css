@@ -1,0 +1,25 @@
+#experiment:has(#wave-tab-inverse[aria-selected="true"]) .wave-intro p { display:none; }
+.inverse-lab { min-width:0; }
+.inverse-lab *, .inverse-lab *::before { box-sizing:border-box; }
+.inverse-lab .inv-main, .inverse-lab .inv-replay { padding:clamp(14px,1.8vw,24px); }
+.inverse-lab .inv-main p { max-width:75ch; }
+.inverse-lab .rep-equation b { color:var(--water-accent); }
+.inverse-lab .inv-result { color:var(--water-text); }
+.inverse-lab .inv-result strong { color:var(--water-accent); }
+.inverse-lab .inv-replay { margin:0; border-top:1px solid var(--water-line); }
+.inverse-lab .inv-replay h4 { margin:0; font-size:19px; }
+.inverse-lab .inv-replay figcaption p,.inverse-lab details p { margin:5px 0; color:var(--water-muted); font-size:14px; }
+.inverse-lab .inv-readout { display:flex; align-items:baseline; gap:5px; margin-top:18px; color:var(--water-muted); }
+.inverse-lab .inv-readout output { margin-left:5px; color:var(--water-accent); font-weight:650; font-size:24px; font-variant-numeric:tabular-nums; }
+.inverse-lab .inv-scale { padding:14px 4px 64px; }
+.inverse-lab .inv-track { position:relative; height:5px; border-radius:4px; background:#405666; }
+.inverse-lab .inv-pin,.inverse-lab .inv-dot { position:absolute; top:50%; transform:translate(-50%,-50%); }
+.inverse-lab .inv-pin { width:2px; height:19px; background:currentColor; }
+.inverse-lab .inv-pin > span { position:absolute; top:calc(100% + 5px); left:50%; transform:translateX(-50%); text-align:center; white-space:nowrap; font-size:13px; }
+.inverse-lab .inv-pin b { display:block; color:var(--water-text); font-size:15px; font-variant-numeric:tabular-nums; }
+.inverse-lab .inv-start { color:var(--water-muted); }
+.inverse-lab .inv-true { color:#efc475; }
+.inverse-lab .inv-dot { width:14px; height:14px; border-radius:50%; border:2px solid #102030; background:var(--water-accent); box-shadow:0 0 0 1px var(--water-accent); }
+.inverse-lab .water-transport { margin:8px 0 0; }
+.inverse-lab details p { max-width:82ch; }
+.inverse-lab :is(button,input,summary):focus-visible { outline:2px solid var(--water-accent); outline-offset:3px; }

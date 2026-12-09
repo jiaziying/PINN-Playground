@@ -1,0 +1,22 @@
+{
+  "tanh": {
+    "learningRate": 0.003
+  },
+  "fourier": {
+    "scale": 0.35,
+    "learningRate": 0.003
+  },
+  "siren": {
+    "omegaFirst": 5.0,
+    "omegaHidden": 1.0,
+    "learningRate": 0.003
+  },
+  "gated": {
+    "width": 46,
+    "learningRate": 0.003
+  },
+  "rbf": {
+    "initialSigma": 0.25,
+    "learningRate": 0.003
+  }
+}

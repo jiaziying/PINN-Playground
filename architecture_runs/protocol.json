@@ -1,0 +1,109 @@
+{
+  "seeds": [
+    52,
+    53,
+    54
+  ],
+  "representativeSeed": 52,
+  "configurations": {
+    "tanh": {
+      "learningRate": 0.003
+    },
+    "fourier": {
+      "scale": 0.35,
+      "learningRate": 0.003
+    },
+    "siren": {
+      "omegaFirst": 5.0,
+      "omegaHidden": 1.0,
+      "learningRate": 0.003
+    }
+  },
+  "device": "cpu",
+  "threads": 2,
+  "python": "3.8.20",
+  "torch": "2.4.1",
+  "numpy": "1.24.4",
+  "machine": "arm64",
+  "updates": 1250,
+  "optimizer": "Adam",
+  "dtype": "float32",
+  "width": 48,
+  "sharedData": {
+    "dataSeed": 2026,
+    "observationCount": 56,
+    "observationTimeMaxExclusive": 0.67,
+    "icCount": 56,
+    "bcCount": 72,
+    "ivCount": 34,
+    "collocationPerUpdate": 112,
+    "collocationSchedule": "Same full sequence from the historical CPU generator state following samples().",
+    "evaluationSeed": 819,
+    "evaluationPointCount": 1200,
+    "residualProbeCount": 180,
+    "earlyTestCount": 785,
+    "lateTestCount": 415,
+    "icAndBcEvaluationSeed": 2881,
+    "icCheckCount": 256,
+    "bcCheckCount": 256
+  },
+  "lossWeights": {
+    "observation": 4,
+    "initial": 2,
+    "boundary": 1.5,
+    "initialVelocity": 0.22,
+    "pde": 0.3
+  },
+  "pilot": {
+    "seed": 71,
+    "steps": 400,
+    "validationSeed": 1049,
+    "validationPoints": 1000,
+    "criterion": "Smallest final validation relative L2 among predefined candidate settings for each architecture.",
+    "candidates": {
+      "fourier": [
+        {
+          "scale": 0.35,
+          "learningRate": 0.003
+        },
+        {
+          "scale": 0.7,
+          "learningRate": 0.003
+        }
+      ],
+      "siren": [
+        {
+          "omegaFirst": 5.0,
+          "omegaHidden": 1.0,
+          "learningRate": 0.001
+        },
+        {
+          "omegaFirst": 5.0,
+          "omegaHidden": 1.0,
+          "learningRate": 0.003
+        },
+        {
+          "omegaFirst": 10.0,
+          "omegaHidden": 1.0,
+          "learningRate": 0.001
+        },
+        {
+          "omegaFirst": 10.0,
+          "omegaHidden": 1.0,
+          "learningRate": 0.003
+        }
+      ]
+    },
+    "fourierMatrixSeed": 4171
+  },
+  "modeTrace": "L2 spatial projections at 41 evenly spaced times on a 25x25 trapezoidal grid; reference coefficients analytically evaluated.",
+  "history": "Each logged loss was measured before the indexed update, matching train_models.py. Intermediate snapshots and the final state are captured after their indexed update.",
+  "extraRepresentativeSnapshotSteps": [
+    1,
+    251,
+    626,
+    1001
+  ],
+  "fullSeedCheckpointStep": 1250,
+  "timing": "Training iteration wall clock excludes construction, validation, diagnostics, snapshots, and serialization."
+}

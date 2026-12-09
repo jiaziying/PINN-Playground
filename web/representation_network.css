@@ -1,0 +1,29 @@
+.rn-network { margin-top:.65rem; min-width:0; color:var(--water-text); }
+.rn-view { border:1px solid #314958; border-radius:8px; background:#0a1723; }
+.rn-graph { display:block; width:100%; height:auto; }
+.rn-layer { fill:#112332; stroke:#324a5b; stroke-width:1; }
+.rn-title,.rn-symbol { font-family:inherit; fill:#dbe8ef; pointer-events:none; }
+.rn-title { font-size:10px; font-weight:650; }
+.rn-symbol { font-size:9.5px; font-weight:650; }
+.rn-flow { fill:none; stroke:#748d9f; stroke-width:1; }
+.rn-connection { fill:none; pointer-events:stroke; }
+.rn-connection.positive { stroke:#63dcc8; }
+.rn-connection.negative { stroke:#c5a1eb; stroke-dasharray:4 2; }
+.rn-graph .rn-node { cursor:pointer; outline:none; }
+.rn-target { fill:transparent; }
+.rn-dot { fill:#344e60; stroke:#acc2cf; stroke-width:1; }
+.rn-gaussian { fill:none; stroke:#d6e6ef; stroke-width:1.25; pointer-events:none; }
+.rn-node[aria-pressed="true"] .rn-gaussian { stroke:#0e2030; }
+.rn-node.rn-source .rn-dot { fill:#7791a4; stroke:#fff1ce; stroke-width:1.4; }
+.rn-node[aria-pressed="true"] .rn-dot { fill:#dfbf79; stroke:#fff3cf; stroke-width:2; }
+.rn-node[aria-pressed="true"] .rn-symbol { fill:#0e2030; }
+.rn-node:is(:hover,:focus-visible) .rn-dot { stroke:#fff3cf; stroke-width:2.5; }
+.rn-readout-slot { min-height:2rem; }
+.rn-network .rn-reading { display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; margin:0 0 6px; padding:5px 8px; background:#203644; border-radius:5px; font-size:13px; }
+.rn-network .rn-reading[hidden],.rn-network .rn-caption[hidden] { display:none; }
+.rn-reading output { color:var(--rep-accent,#98e6d4); font-weight:650; font-variant-numeric:tabular-nums; }
+.rn-network .rn-caption { margin:5px 0; color:var(--water-muted); font-size:12px; }
+.rn-legend,.rn-legend span { display:flex; align-items:center; gap:5px; }
+.rn-legend { flex-wrap:wrap; gap:5px 15px; margin-top:4px; color:var(--water-muted); font-size:12px; }
+.rn-legend i { display:inline-block; width:18px; border-top:2px solid #63dcc8; }
+.rn-legend i.negative { border-top:2px dashed #c5a1eb; }

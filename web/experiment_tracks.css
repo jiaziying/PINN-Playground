@@ -1,0 +1,54 @@
+body:has(#experiment.active) .hero { display: none; }
+#experiment .wave-intro { margin: 2px 0 22px; }
+#experiment .wave-intro h1 {
+  margin: 0 0 8px;
+  font-size: clamp(30px, 3.4vw, 49px);
+  font-weight: 660;
+  line-height: 1.05;
+  letter-spacing: -.05em;
+  color: #eef7fb;
+}
+.wave-intro p { max-width: 75ch; margin: 0; color: #acc0d1; font-size: 15px; line-height: 1.55; }
+.wave-track-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 24px;
+  border: 1px solid #314356;
+  background: #0f1c2a;
+  border-radius: 12px;
+}
+.wave-track-list button {
+  position: relative;
+  min-height: 43px;
+  padding: 9px 7px;
+  color: #b7c9db;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-weight: 610;
+  font-size: clamp(13px, 1.15vw, 16px);
+  line-height: 1.3;
+  cursor: pointer;
+}
+.wave-track-list button:hover { color: #f1f6fa; background: #192b3e; }
+.wave-track-list button[aria-selected="true"] { background: #203a47; color: #a1f2dd; border-color: #416672; }
+.wave-panel { min-width: 0; }
+.wave-panel[hidden], #wave-return-learn[hidden] { display: none !important; }
+.wave-panel canvas { max-width: 100%; }
+.wave-panel :is(button,select,input,summary):focus-visible, .wave-track-list button:focus-visible, #wave-return-learn:focus-visible {
+  outline: 2px solid #86eddf; outline-offset: 3px;
+}
+#wave-legacy-details { margin: 20px 0 0; border: 1px solid #304459; border-radius: 12px; padding: 0 17px; }
+#wave-legacy-details > summary { color: #c1d1df; font-weight: 580; padding: 15px 0; cursor: pointer; }
+#wave-legacy-body { padding: 4px 0 16px; }
+#wave-legacy-body.arch-open > :not(.arch-switch):not(#architecture-lab) { display: none; }
+#wave-return-learn { display: block; margin: 16px 0 0; padding: 9px 13px; border-radius: 8px; border: 1px solid #3a5c68; background: #172f3c; color: #a5ecdf; cursor: pointer; }
+@media (max-width: 690px) {
+  .wave-track-list { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 17px; }
+  #experiment .wave-intro { margin-bottom: 15px; }
+  .wave-intro p { font-size: 14px; }
+  #wave-legacy-details { padding: 0 10px; }
+}

@@ -1,0 +1,10 @@
+{
+  "engine": "Apple JavaScriptCore",
+  "cases": 32,
+  "frames": 65,
+  "grid": 25,
+  "maximumPythonJSRelativeL2Difference": 1.1028600432894109e-7,
+  "maximumPythonJSCrossingLagDifference": 8.836087417307681e-11,
+  "maximumWallHeight": 0,
+  "zeroInputVerified": true
+}

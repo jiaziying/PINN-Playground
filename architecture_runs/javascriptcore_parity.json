@@ -1,0 +1,33 @@
+{
+  "engine": "system JavaScriptCore CLI",
+  "scope": "Numerical evaluation only; no rendering",
+  "models": {
+    "tanh": {
+      "points": 12,
+      "times": 3,
+      "worstPrediction": 2.2578443543974647e-7,
+      "worstSecond": 0.000004194862357920215,
+      "worstResidual": 0.000003168950017062855,
+      "worstGridL2": 5.730884580779083e-8,
+      "worstGridRMS": 3.141410115231613e-7
+    },
+    "fourier": {
+      "points": 12,
+      "times": 3,
+      "worstPrediction": 1.4465791142725948e-7,
+      "worstSecond": 0.000002393422977142734,
+      "worstResidual": 0.0000028664599800443114,
+      "worstGridL2": 2.7715558154062236e-8,
+      "worstGridRMS": 2.2764363998006854e-7
+    },
+    "siren": {
+      "points": 12,
+      "times": 3,
+      "worstPrediction": 3.454875573960514e-7,
+      "worstSecond": 0.0000039260719608691375,
+      "worstResidual": 0.000002843877485947388,
+      "worstGridL2": 3.99993342892202e-8,
+      "worstGridRMS": 3.371244419181352e-7
+    }
+  }
+}

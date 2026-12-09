@@ -1,0 +1,37 @@
+{
+  "windows": {
+    "short": 0.2,
+    "long": 0.67
+  },
+  "seeds": [
+    52,
+    53,
+    54
+  ],
+  "displaySeed": 52,
+  "steps": 2500,
+  "snapshotSteps": [
+    0,
+    250,
+    750,
+    1500,
+    2500
+  ],
+  "historyEvery": 25,
+  "observations": 56,
+  "initialHeight": 56,
+  "initialVelocity": 34,
+  "boundary": 72,
+  "collocationPerStep": 112,
+  "testPoints": 1200,
+  "lateStarts": 0.67,
+  "physicsWeight": 0.3,
+  "speedStart": 0.55,
+  "network": "tanh 3\u201348\u201348\u201348\u20131",
+  "lr": 0.003,
+  "speedParameterization": "exp(log_c)",
+  "probe": [
+    0.25,
+    0.5
+  ]
+}

@@ -1,0 +1,58 @@
+#experiment:has(#wave-tab-operator[aria-selected="true"]) .wave-intro p { display:none; }
+.wave-operator-lab { container-type:inline-size; min-width:0; }
+.wave-operator-lab .op-intro, .op-demo { padding:clamp(14px,1.8vw,24px); }
+.op-intro p { max-width:88ch; }
+.op-intro p:last-child strong { color:var(--water-text); }
+.op-demo { display:grid; grid-template-columns:minmax(180px,1fr) minmax(0,2.45fr); gap:clamp(18px,2.2vw,32px); border-top:1px solid var(--water-line); }
+.op-demo h4 { color:var(--water-text); font-size:20px; line-height:1.23; letter-spacing:-.02em; }
+.op-demo p, .wave-operator-lab details p { color:var(--water-muted); font-size:14px; }
+.op-demo h4 + p { margin-top:5px; }
+.op-input { min-width:0; }
+.op-input-figure, .op-mix-label, #op-mix, .op-ends { width:100%; max-width:235px; }
+.wave-operator-lab .op-input-figure { margin-top:12px; }
+.op-map { position:relative; border:1px solid var(--water-line); border-radius:6px; overflow:hidden; background:#112a3c; }
+.op-map canvas { width:100%; height:auto; aspect-ratio:1; display:block; }
+.op-slice { position:absolute; left:0; right:0; border-bottom:2px dashed white; filter:drop-shadow(0 1px 1px #152737); pointer-events:none; }
+.op-input-figure figcaption, .op-ends, .op-key, .wave-operator-lab .op-x-title { font-size:12px; color:var(--water-muted); }
+.op-input-figure figcaption { margin-top:5px; }
+.op-color-key { display:inline-block; width:29px; height:7px; border-radius:5px; margin-right:5px; vertical-align:middle; background:linear-gradient(90deg,#715bb7,#112a3c,#f6d782); }
+.op-mix-label { display:flex; justify-content:space-between; gap:6px; }
+.op-ends { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; }
+.op-ends button { display:flex; align-items:center; flex-direction:column; padding:6px 3px; border:1px solid var(--water-line); border-radius:6px; background:#0c1925; text-align:center; }
+.op-ends button:hover, .op-ends button[aria-pressed="true"] { border-color:var(--water-accent); background:#172c38; }
+.op-ends canvas { display:block; width:46px; height:46px; margin-bottom:3px; border-radius:3px; }
+.op-ends span { color:var(--water-muted); font-size:12px; font-weight:400; line-height:1.3; }
+.op-ends b { display:block; color:var(--water-text); font-size:13px; }
+.op-mix-label { margin-top:12px; font-size:13px; }
+.op-mix-label output { font-weight:650; color:var(--water-accent); font-variant-numeric:tabular-nums; }
+#op-mix { display:block; margin:1px 0 0; min-height:24px; cursor:pointer; accent-color:var(--water-accent); }
+.op-forecast .water-switch { margin-top:12px; }
+.op-forecast [data-op-method-note] { margin-top:7px; }
+.op-key { display:flex; flex-wrap:wrap; gap:6px 16px; margin:16px 0 8px; }
+.op-key span { display:inline-flex; align-items:center; gap:6px; }
+.op-key i { width:23px; border-top:3px solid var(--water-accent); }
+.op-key .op-exact-key { border-top:2px dashed #edf5fa; }
+.op-profiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+.op-snapshot { background:#0c1925; border:1px solid var(--water-line); border-radius:8px; padding:8px; min-width:0; }
+.op-snapshot figcaption { font-size:14px; font-weight:640; }
+.op-snapshot svg { display:block; width:100%; }
+.op-grid, .op-predicted, .op-exact { fill:none; }
+.op-grid { stroke:#2c4354; stroke-width:1; }
+.op-grid .op-axis { stroke:#607584; }
+.op-ticks { fill:var(--water-muted); font:11px sans-serif; }
+.op-predicted { stroke:var(--water-accent); stroke-width:3.8; }
+.op-exact { stroke:#edf5fa; stroke-width:1.6; stroke-dasharray:5 4; }
+.wave-operator-lab .op-x-title { text-align:center; margin-top:5px; }
+.wave-operator-lab .op-result { padding:0 clamp(14px,1.8vw,24px) 16px; color:var(--water-text); }
+.op-result strong { color:var(--water-accent); }
+.wave-operator-lab details p { max-width:84ch; }
+.wave-operator-lab details p + p { margin-top:7px; }
+@container (max-width:730px) {
+  .op-demo { grid-template-columns:minmax(0,1fr); }
+  .op-input-figure, .op-mix-label, #op-mix, .op-ends { max-width:220px; }
+  .op-forecast { border-top:1px solid var(--water-line); padding-top:15px; }
+}
+@container (max-width:440px) {
+  .op-profiles { grid-template-columns:minmax(0,1fr); }
+  .op-snapshot svg { max-height:160px; }
+}

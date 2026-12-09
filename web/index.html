@@ -9,6 +9,13 @@
   <link rel="stylesheet" href="education.css" />
   <link rel="stylesheet" href="explore-to-experiment.css" />
   <link rel="stylesheet" href="wave-explainer.css" />
+  <link rel="stylesheet" href="architecture_lab.css" />
+  <link rel="stylesheet" href="experiment_tracks.css" />
+  <link rel="stylesheet" href="physics_lab.css" />
+  <link rel="stylesheet" href="representation_lab.css" />
+  <link rel="stylesheet" href="representation_network.css" />
+  <link rel="stylesheet" href="inverse_lab.css" />
+  <link rel="stylesheet" href="operator_lab.css" />
   <script defer src="model_data.js"></script>
   <script defer src="wrong_model_data.js"></script>
   <script defer src="pond_renderer.js"></script>
@@ -19,6 +26,22 @@
   <script defer src="explore-to-experiment.js"></script>
   <script defer src="wave-explainer.js"></script>
   <script defer src="plot-annotations.js"></script>
+  <script defer src="architecture_models.js"></script>
+  <script defer src="architecture_runtime.js"></script>
+  <script defer src="architecture_lab.js"></script>
+  <script defer src="physics_history.js"></script>
+  <script defer src="wave_time.js"></script>
+  <script defer src="physics_lab.js"></script>
+  <script defer src="representation_data.js"></script>
+  <script defer src="representation_runtime.js"></script>
+  <script defer src="representation_connections.js"></script>
+  <script defer src="representation_network.js"></script>
+  <script defer src="representation_lab.js"></script>
+  <script defer src="inverse_models.js"></script>
+  <script defer src="inverse_lab.js"></script>
+  <script defer src="operator_data.js"></script>
+  <script defer src="operator_lab.js"></script>
+  <script defer src="experiment_tracks.js"></script>
 </head>
 <body>
 <div class="app-shell">
@@ -189,6 +212,25 @@
      <div class="learn-concept-check"><div><span class="small-kicker">QUICK CONCEPT CHECK</span><h3>Can an interior collocation point contribute a physics loss without a measured target value?</h3><p>Try to answer before entering the experiment.</p></div><div class="concept-choices"><button type="button" data-concept-answer="yes">Yes</button><button type="button" data-concept-answer="no">No</button></div><p id="conceptFeedback" class="concept-feedback" aria-live="polite">Choose an answer to reveal why.</p></div>
    </section>
    <section id="experiment" class="view">
+     <header class="wave-intro">
+       <h1>Wave experiments</h1>
+       <p>These experiments use the two-dimensional wave equation on a square with fixed edges.</p>
+     </header>
+     <div class="wave-track-list" role="tablist" aria-label="Wave experiments">
+       <button type="button" role="tab" id="wave-tab-physics" data-wave-track="physics" aria-selected="true" aria-controls="wave-panel-physics">Learn with physics</button>
+       <button type="button" role="tab" id="wave-tab-representation" data-wave-track="representation" aria-selected="false" aria-controls="wave-panel-representation" tabindex="-1">Represent a wave</button>
+       <button type="button" role="tab" id="wave-tab-inverse" data-wave-track="inverse" aria-selected="false" aria-controls="wave-panel-inverse" tabindex="-1">Discover the wave speed</button>
+       <button type="button" role="tab" id="wave-tab-operator" data-wave-track="operator" aria-selected="false" aria-controls="wave-panel-operator" tabindex="-1">Predict a new wave</button>
+     </div>
+     <section id="wave-panel-physics" class="wave-panel" role="tabpanel" aria-labelledby="wave-tab-physics">
+     <div data-wave-mount="physics"></div>
+     </section>
+     <section id="wave-panel-representation" class="wave-panel" role="tabpanel" aria-labelledby="wave-tab-representation" hidden><div data-wave-mount="representation"></div></section>
+     <section id="wave-panel-inverse" class="wave-panel" role="tabpanel" aria-labelledby="wave-tab-inverse" hidden><div data-wave-mount="inverse"></div></section>
+     <section id="wave-panel-operator" class="wave-panel" role="tabpanel" aria-labelledby="wave-tab-operator" hidden><div data-wave-mount="operator"></div></section>
+     <button id="wave-return-learn" type="button" hidden>Return to the point in Learn ↗</button>
+     <!-- Original checkpoint DOM retained for shared legacy evaluation and Learn integrations. -->
+     <div id="wave-legacy-details" hidden inert><div id="wave-legacy-body">
      <div class="section-heading"><div><span class="section-kicker">03 / THE EVIDENCE</span><h2>What changes when the loss includes physics?</h2><p>Compare real, offline-trained networks on one controlled benchmark, using prediction error, PDE residual, and training logs.</p></div><span class="demo-pill"><span class="tiny-check"></span> REAL TRAINED CHECKPOINTS</span></div>
      <div class="experiment-bridge">
        <div class="bridge-kicker">HOW THIS CONNECTS TO EXPLORE</div>
@@ -294,6 +336,7 @@
    <button type="button" class="linked-toast-close" id="linkedToastClose" aria-label="Dismiss update notice">×</button>
  </div>
      <div class="bottom-strip"><div class="bottom-strip-icon">✳</div><div><strong>A scientific comparison, not a guaranteed win.</strong><span>A lower residual does not automatically mean a lower prediction error. Inspect both metrics and their spatial patterns.</span></div></div>
+     </div></div>
    </section>
   </main>
   <footer><span>PINN PLAYGROUND <i>·</i> Physics-informed learning, made interactive</span><span>P03 interactive learning prototype</span></footer>

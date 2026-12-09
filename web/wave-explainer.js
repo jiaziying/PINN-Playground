@@ -61,6 +61,10 @@
   q('#wp-map').addEventListener('pointerdown',e=>{const r=e.currentTarget.getBoundingClientRect();x=Math.round(clamp((e.clientX-r.left)/r.width,0,1)*100)/100;y=Math.round(clamp(1-(e.clientY-r.top)/r.height,0,1)*100)/100;e.currentTarget.focus();render();});
   q('#wp-map').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const d=e.shiftKey ? .1 : .01;if(e.key==='ArrowLeft')x-=d;if(e.key==='ArrowRight')x+=d;if(e.key==='ArrowDown')y-=d;if(e.key==='ArrowUp')y+=d;x=Math.round(clamp(x,0,1)*100)/100;y=Math.round(clamp(y,0,1)*100)/100;render();});
   q('#wp-inspect').addEventListener('click',()=>{
+    if(window.WaveExperiments) {
+      window.WaveExperiments.fromLearn('physics',modelId);
+      return;
+    }
     document.querySelector('.nav-link[data-view="experiment"]').click();
     document.querySelector(modelId==='wrong'?'[data-limit="wrong"]':`[data-model="${modelId}"]`).click();
     for(const [id,value] of [['expTime',t],['g1X',x],['g1Y',y]]){const el=document.getElementById(id);el.value=String(value);el.dispatchEvent(new Event('input',{bubbles:true}));}

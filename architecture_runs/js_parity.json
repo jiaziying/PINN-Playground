@@ -1,0 +1,80 @@
+{
+  "convention": "abs(actual - expected) <= absoluteTolerance[field] + relativeTolerance * abs(expected)",
+  "absoluteTolerance": {
+    "reference": 0.000003,
+    "prediction": 0.00001,
+    "dt": 0.00002,
+    "dx": 0.00002,
+    "dy": 0.00002,
+    "dtt": 0.0001,
+    "dxx": 0.0001,
+    "dyy": 0.0001,
+    "residual": 0.0002,
+    "trace": 0.00001,
+    "gridL2": 0.00001,
+    "gridRMS": 0.0002
+  },
+  "relativeTolerance": 0.00002,
+  "models": {
+    "tanh": {
+      "autogradPoints": 12,
+      "traceValues": 296,
+      "gridTimes": [
+        0.17,
+        0.38,
+        0.76
+      ],
+      "maxAbsoluteError": {
+        "prediction": 2.2578443509280177e-7,
+        "dtt": 0.000004194862354367501,
+        "dxx": 0.0000021867948785114777,
+        "dyy": 0.0000017197199602136948,
+        "residual": 0.0000031689500179510333,
+        "reference": 3.571437953708845e-8,
+        "trace": 1.429134851016478e-7,
+        "gridL2": 5.730884586330198e-8,
+        "gridRMS": 3.141410117729615e-7
+      }
+    },
+    "fourier": {
+      "autogradPoints": 12,
+      "traceValues": 318,
+      "gridTimes": [
+        0.17,
+        0.38,
+        0.76
+      ],
+      "maxAbsoluteError": {
+        "prediction": 1.4465791142725948e-7,
+        "dtt": 0.0000023934229762545556,
+        "dxx": 0.000001565026687244675,
+        "dyy": 6.283333457979268e-7,
+        "residual": 0.000002866459982042713,
+        "reference": 3.571437953708845e-8,
+        "trace": 2.1198984523351783e-7,
+        "gridL2": 2.771555812630666e-8,
+        "gridRMS": 2.2764364003557969e-7
+      }
+    },
+    "siren": {
+      "autogradPoints": 12,
+      "traceValues": 296,
+      "gridTimes": [
+        0.17,
+        0.38,
+        0.76
+      ],
+      "maxAbsoluteError": {
+        "prediction": 3.4548755722951796e-7,
+        "dtt": 0.000003926071957316424,
+        "dxx": 0.0000022061901030490105,
+        "dyy": 0.0000017541934585335595,
+        "residual": 0.0000028438774817285406,
+        "reference": 3.571437953708845e-8,
+        "trace": 5.827751005937909e-7,
+        "gridL2": 3.99993342892202e-8,
+        "gridRMS": 3.371244422234465e-7
+      }
+    }
+  }
+}
