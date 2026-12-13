@@ -24,15 +24,21 @@ How much can a neural network learn about a moving wave from just a few height r
 | [Discover the wave speed](https://jiaziying.github.io/pinn-playground/#experiment/inverse) | Replay training to see how a PINN estimates an unknown wave speed from measured heights. |
 | [Predict a new wave](https://jiaziying.github.io/pinn-playground/#experiment/operator) | Change the starting shape and compare DeepONet and learned convolution with the exact wave. |
 
+## How much does the wave equation help?
+
+1. Open [Learn with physics](https://jiaziying.github.io/pinn-playground/#experiment/physics) and choose **2 Change its weight**. All three networks saw the same 56 height readings. On 1,200 unseen points, relative height error falls from **28.8%** with physics off to **16.1%** at λ = 0.3, then rises to **18.6%** at λ = 2.
+2. Select **Height error** and drag **Wave time**. The maps show one instant, while the table summarizes the entire test set. A model can do better overall and still miss the height at a particular point.
+3. Choose **3 Test a wrong wave speed**. With λ fixed at 0.3, changing the assumed speed from 1.00 to 0.55 raises the error to **60.7%**. In this example, enforcing the wrong equation is worse than leaving the physics penalty off.
+
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
-| `web/` | Browser interface, JavaScript inference, and exported model weights |
-| `train_models.py`, `train_wrong_rule.py`, `tools/train_*.py` | Offline PyTorch and NumPy training and export scripts |
-| `checkpoints/`, `*_runs/` | Saved checkpoints, reference data, and evaluation results |
+| [`web/`](web/) | Browser interface, JavaScript inference, and exported model weights |
+| [`train_models.py`](train_models.py), [`train_wrong_rule.py`](train_wrong_rule.py), [`tools/train_*.py`](tools/) | Offline PyTorch and NumPy training and export scripts |
+| [`checkpoints/`](checkpoints/), [`architecture_runs/`](architecture_runs/), [`representation_runs/`](representation_runs/), [`inverse_runs/`](inverse_runs/), [`operator_runs/`](operator_runs/) | Saved checkpoints, reference data, and evaluation results |
 
-The live demo is a static GitHub Pages deployment. It evaluates the exported models in the browser. This repository contains the website and the offline training code used to produce the model exports.
+GitHub Pages serves the [interactive website](https://jiaziying.github.io/pinn-playground/). The browser evaluates the exported models locally. You can explore all four experiments without installing PyTorch or retraining the models.
 
 ## Run the website locally
 
@@ -63,7 +69,7 @@ The website uses HTML, CSS, JavaScript and saved model weights. Git, Python 3 an
 <details>
 <summary>Optional · Check the models, build an offline copy or reproduce training</summary>
 
-From the repository root, run the numerical and asset checks with Node.js. These scripts use Node's built-in modules.
+From the repository root, run the numerical and asset checks with [Node.js](https://nodejs.org/). These scripts use built-in modules and were tested with Node.js 24.22.3.
 
 ```sh
 node checks.mjs
